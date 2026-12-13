@@ -50,7 +50,7 @@ jobs:
           version="${GITHUB_REF_NAME}"
           if [ "${GITHUB_EVENT_NAME}" = "workflow_dispatch" ]; then version="dev-dry-run"; fi
           go build -trimpath -ldflags "-X github.com/duck-ahiru-Z/DevDuck/internal/buildinfo.Version=${version} -X github.com/duck-ahiru-Z/DevDuck/internal/buildinfo.Commit=$(git rev-parse --short HEAD) -X github.com/duck-ahiru-Z/DevDuck/internal/buildinfo.BuildDate=$(date -u +%Y-%m-%d)" -o "dist/$name" ./cmd/duck
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: devduck-${{ matrix.goos }}-${{ matrix.goarch }}
           path: dist/*
@@ -65,7 +65,7 @@ jobs:
           merge-multiple: true
       - name: Checksums
         run: sha256sum dist/* > dist/SHA256SUMS
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: github.event_name == 'workflow_dispatch'
         with:
           name: devduck-release-dry-run
